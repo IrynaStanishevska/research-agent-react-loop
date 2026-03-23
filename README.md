@@ -71,7 +71,7 @@ research-agent-react-loop/
 
 4. Create a `.env` file in the project root:
 ```
-   ANTHROPIC_API_KEY=your_key_here
+   OPEN_API_KEY=key_here
    MODEL_NAME=claude-opus-4-5
 ```
 
