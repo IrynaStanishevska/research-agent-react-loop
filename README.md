@@ -1,8 +1,10 @@
 # Research Agent with Custom ReAct Loop
 
-Research Agent is an interactive command-line assistant that explores user questions, searches the web, reads relevant pages, gathers findings, and produces structured Markdown reports.
+Research Agent is an interactive command-line assistant that explores user questions,
+searches the web, reads relevant pages, gathers findings, and produces structured Markdown reports.
 
-This version uses a custom ReAct loop instead of a framework-managed agent executor. The agent handles tool calling, tool execution, iteration control, and conversation memory directly.
+This version uses a custom ReAct loop instead of a framework-managed agent executor.
+The agent handles tool calling, tool execution, iteration control, and conversation memory directly.
 
 ## Features
 
@@ -33,23 +35,47 @@ This makes the agent logic explicit and easier to inspect and improve.
 
 The agent uses three core tools:
 
-- **web_search(query)**  
-  Searches the web and returns a short list of relevant results.
-
-- **read_url(url)**  
-  Downloads a web page and extracts the main readable text.
-
-- **write_report(filename, content)**  
-  Saves a Markdown report to the output directory.
+- **web_search(query)** — Searches the web and returns a short list of relevant results.
+- **read_url(url)** — Downloads a web page and extracts the main readable text.
+- **write_report(filename, content)** — Saves a Markdown report to the `example_output/` directory.
 
 ## Project Structure
 
-```text
+\```text
 research-agent-react-loop/
 ├── main.py
 ├── agent.py
 ├── tools.py
 ├── config.py
 ├── requirements.txt
-├── example_output/
+├── example_output/   # Generated reports are saved here
 └── README.md
+\```
+
+## Setup and Run
+
+1. Create a virtual environment:
+```
+   python -m venv .venv
+```
+
+2. Activate it:
+```
+   source .venv/bin/activate
+```
+
+3. Install dependencies:
+```
+   pip install -r requirements.txt
+```
+
+4. Create a `.env` file in the project root:
+```
+   ANTHROPIC_API_KEY=your_key_here
+   MODEL_NAME=claude-opus-4-5
+```
+
+5. Run the agent:
+```
+   python main.py
+```
